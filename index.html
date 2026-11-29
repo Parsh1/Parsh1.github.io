@@ -1,615 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- ===================================================================== -->
-  <!-- START MODULE 0: PAGE TITLE                                            -->
-  <!-- ===================================================================== -->
-  <title>YOUR FULL NAME // PORTFOLIO</title>
-  <!-- ===================================================================== -->
-  <!-- END MODULE 0                                                          -->
-  <!-- ===================================================================== -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Mechanical Engineering Student, EPFL</title>
+<meta name="description" content="Portfolio of Your Name, mechanical engineering student at EPFL working on fluids, thermal systems, energy and materials.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0055A4;
+    --red: #EF4135;
+    --red-text: #D92D20;
+    --ink: #0F1B2D;
+    --muted: #4F5D70;
+    --rule: #C9D3E0;
+    --tint: #F2F6FB;
+  }
+  * { box-sizing: border-box; border-radius: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0; background: #fff; color: var(--ink);
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem; line-height: 1.6;
+  }
+  body:has(dialog[open]) { overflow: hidden; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:hover { color: var(--red-text); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  a, button, .keyphoto .ph { transition: color .15s, background-color .15s, border-color .15s, outline-color .15s; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a, button, .keyphoto .ph { transition: none; } }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  .display {
+    font-family: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    font-stretch: 62%; font-weight: 800; text-transform: uppercase;
+    line-height: 0.86; letter-spacing: -0.01em; color: var(--blue); margin: 0;
+  }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
 
-  <!-- ===================================================================== -->
-  <!-- START MODULE CSS: FOREST PINE CONTINUOUS SCROLL STYLES                -->
-  <!-- ===================================================================== -->
-  <style>
-    :root {
-      --accent: rgb(19, 64, 46);          /* Deep Forest Pine */
-      --accent-dark: rgb(11, 38, 27);     /* Dark Spruce */
-      --accent-tint: rgba(19, 64, 46, 0.08);
-      --paper: #F6F5F0;
-      --surface: #FFFFFF;
-      --ink: #131715;
-      --ink-muted: #4E5954;
-      --border: #CED6D2;
-      --mono: "JetBrains Mono", "Space Mono", monospace;
-    }
+  /* buttons */
+  .btn {
+    font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--blue); color: #fff; border: 2px solid var(--blue); padding: 0.55rem 1.1rem;
+  }
+  .btn:hover { background: var(--red); border-color: var(--red); }
+  .btn.ghost { background: #fff; color: var(--blue); }
+  .btn.ghost:hover { background: #fff; color: var(--red-text); border-color: var(--red); }
+  .btn.small { padding: 0.2rem 0.7rem; font-size: 0.9rem; margin-bottom: 0.5rem; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  /* top bar: red tabs */
+  header.top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--rule); }
+  header.top .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 1.75rem; padding-top: 0.8rem; }
+  .brand { font-weight: 700; color: var(--blue); text-decoration: none; padding-bottom: 0.7rem; margin-right: auto; }
+  header.top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  header.top nav a {
+    color: var(--red-text); text-decoration: none; font-weight: 600; font-size: 0.98rem;
+    padding: 0 0 0.7rem; border-bottom: 4px solid transparent; margin-bottom: -1px;
+  }
+  header.top nav a:hover, header.top nav a.on { border-bottom-color: var(--red); }
 
-    html {
-      scroll-behavior: smooth;
-    }
+  /* hero */
+  .hero { padding: 3.5rem 0; border-bottom: 1px solid var(--rule); }
+  .hero h1 { font-size: clamp(5rem, 24vw, 17rem); }
+  .hero .bar { width: 5rem; height: 0.7rem; background: var(--red); margin: 2rem 0 1.25rem; }
+  .hero .role { font-size: clamp(1.4rem, 3.2vw, 2.2rem); font-weight: 700; color: var(--ink); margin: 0 0 0.75rem; font-stretch: 85%; line-height: 1.2; }
+  .hero p { margin: 0 0 0.75rem; max-width: 36rem; color: var(--muted); font-size: 1.15rem; }
+  .hero p.role { color: var(--ink); }
+  .links { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: 600; }
 
-    body {
-      font-family: var(--mono);
-      background-color: var(--paper);
-      color: var(--ink);
-      line-height: 1.65;
-      overflow-x: hidden;
-      padding: 1.5rem 0 3.5rem;
-    }
+  /* overview */
+  .overview { padding: 2rem 0; border-bottom: 1px solid var(--rule); }
+  .overview h2 { font-size: 0.95rem; font-weight: 700; color: var(--muted); margin: 0 0 0.75rem; }
+  .overview ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+  .overview a { display: block; padding: 0.7rem 0; border-top: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+  .overview a:hover { border-top-color: var(--red); }
+  .overview strong { display: block; color: var(--blue); font-size: 1.1rem; }
+  .overview a:hover strong { color: var(--red-text); }
+  .overview span { color: var(--muted); font-size: 0.95rem; }
 
-    .page-frame {
-      width: 96%;
-      max-width: 1400px;
-      margin: 0 auto;
-      border: 2px solid var(--ink);
-      background: var(--surface);
-    }
+  /* sections */
+  section { padding: 3.5rem 0; border-bottom: 1px solid var(--rule); }
+  section .grid { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem; }
+  .side { align-self: start; position: sticky; top: 5rem; }
+  .stitle { margin: 0; font-size: clamp(2.2rem, 4.5vw, 2.9rem); line-height: 1; font-stretch: 75%; font-weight: 800; color: var(--blue); }
+  .stitle::before { content: ""; display: block; width: 3rem; height: 0.4rem; background: var(--red); margin-bottom: 0.9rem; }
+  .main { min-width: 0; }
+  .main p { margin: 0 0 1rem; }
+  .lead { font-size: 1.3rem; line-height: 1.45; font-weight: 500; }
+  .next { display: inline-block; margin-top: 2rem; font-weight: 600; color: var(--red-text); text-decoration: none; border-bottom: 3px solid var(--red); }
+  .next:hover { background: var(--red); color: #fff; }
 
-    /* ================= MODULE 1: CLEAN HEADER / NAME BANNER ================= */
-    .top-banner {
-      background: var(--accent);
-      color: #FFFFFF;
-      padding: 4.5rem 3.25rem;
-      border-bottom: 2px solid var(--ink);
-    }
+  /* about */
+  .about { display: grid; grid-template-columns: 13rem 1fr; gap: 2rem; align-items: start; }
+  .portrait .ph { aspect-ratio: 4 / 5; }
+  .portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
-    .banner-tag {
-      font-size: 0.78rem;
-      opacity: 0.75;
-      letter-spacing: 0.1em;
-      display: block;
-      margin-bottom: 0.75rem;
-    }
+  /* placeholders and photos */
+  .ph {
+    aspect-ratio: 4 / 3; display: flex; align-items: flex-end; padding: 0.9rem;
+    border: 1px solid var(--rule); color: var(--muted); font-size: 0.85rem; font-weight: 600; text-align: left;
+    background: repeating-linear-gradient(135deg, var(--tint) 0 14px, #E6EDF6 14px 15px);
+  }
+  img { max-width: 100%; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  figcaption { color: var(--muted); font-size: 0.85rem; padding-top: 0.4rem; }
 
-    .top-banner h1 {
-      font-size: clamp(2.2rem, 5.5vw, 4.2rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-    }
+  /* projects */
+  .project { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem 2.5rem; align-items: start; padding: 2rem 0; border-top: 1px solid var(--rule); }
+  .project:first-child { border-top: 0; padding-top: 0; }
+  .keyphoto { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .keyphoto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; outline: 3px solid transparent; transition: outline-color .15s; }
+  .keyphoto:hover img, .keyphoto:hover .ph { outline: 3px solid var(--red); outline-offset: 0; }
+  .keyphoto .ph { outline: 3px solid transparent; }
+  .project h3 { margin: 0 0 0.75rem; font-size: clamp(1.8rem, 3.2vw, 2.4rem); line-height: 1.05; font-stretch: 75%; font-weight: 800; color: var(--blue); }
+  dl.facts { margin: 0 0 1.25rem; }
+  dl.facts dt { font-weight: 700; font-size: 0.9rem; color: var(--muted); margin-top: 0.75rem; }
+  dl.facts dd { margin: 0.1rem 0 0; }
 
-    /* ================= CONTINUOUS SECTION BLOCKS ================= */
-    .section-block {
-      padding: 3.5rem 3.25rem;
-      border-bottom: 2px solid var(--ink);
-    }
+  /* project detail panel */
+  dialog.panel { border: 0; border-top: 6px solid var(--red); padding: 0; width: min(62rem, calc(100% - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; background: #fff; color: var(--ink); }
+  dialog.panel::backdrop { background: rgba(15, 27, 45, 0.72); }
+  .panel-bar { position: sticky; top: 0; background: #fff; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--rule); }
+  .panel-bar h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.05; font-stretch: 75%; font-weight: 800; color: var(--blue); }
+  .panel-body { padding: 1.5rem; }
+  .panel-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; }
 
-    .section-block:last-child {
-      border-bottom: none;
-    }
+  /* experience */
+  .entry { display: grid; grid-template-columns: 10rem 1fr; gap: 0.5rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+  .entry:first-child { border-top: 0; padding-top: 0; }
+  .entry .when { color: var(--muted); font-weight: 600; font-size: 0.95rem; padding-top: 0.3rem; }
+  .entry h3 { margin: 0 0 0.5rem; font-size: 1.5rem; line-height: 1.15; font-stretch: 80%; font-weight: 800; color: var(--blue); }
+  .entry ul { margin: 0; padding-left: 1.1rem; }
+  .entry li { margin-bottom: 0.35rem; }
 
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding-bottom: 1.1rem;
-      margin-bottom: 2.25rem;
-      border-bottom: 2px solid var(--ink);
-    }
+  /* skills */
+  dl.skills { margin: 0; }
+  dl.skills dt { color: var(--muted); font-weight: 600; font-size: 0.95rem; margin-top: 1.25rem; }
+  dl.skills dt:first-child { margin-top: 0; }
+  dl.skills dd { margin: 0.1rem 0 0; font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.25; font-weight: 800; font-stretch: 80%; color: var(--blue); }
 
-    .panel-header h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      color: var(--accent);
-    }
+  /* coursework */
+  ul.courses { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2.5rem; }
+  ul.courses li { break-inside: avoid; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  ul.courses b { font-weight: 600; font-size: 1.1rem; }
+  ul.courses span { display: block; color: var(--muted); font-size: 0.85rem; }
 
-    .panel-index {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-    }
+  /* footer */
+  footer { padding: 3.5rem 0 3rem; }
+  footer .big { font-size: clamp(2.5rem, 9vw, 7rem); text-decoration: none; display: inline-block; word-break: break-word; }
+  footer .big:hover { color: var(--red-text); }
+  footer p { color: var(--muted); font-size: 0.95rem; margin: 1.25rem 0 0; }
 
-    h3 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 0.35rem;
-    }
+  @media (max-width: 780px) {
+    section .grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .side { position: static; }
+    .about, .project, .entry { grid-template-columns: 1fr; }
+    .portrait { max-width: 12rem; }
+    .overview ul { grid-template-columns: 1fr; }
+    ul.courses { columns: 1; }
+    .panel-gallery { grid-template-columns: 1fr; }
+    header.top .wrap { gap: 0 1rem; }
+    header.top nav { order: 3; width: 100%; }
+    .btn.small { margin-bottom: 0.3rem; }
+  }
 
-    p {
-      font-size: 0.96rem;
-      color: var(--ink-muted);
-      margin-bottom: 1.15rem;
-      max-width: 72ch;
-    }
-
-    /* Flat Photo Frames */
-    .flat-photo {
-      border: 1.5px solid var(--ink);
-      background: var(--accent-tint);
-      display: block;
-      overflow: hidden;
-    }
-
-    .flat-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Inline Text Links (No buttons) */
-    .text-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      margin-top: 1.5rem;
-    }
-
-    .text-links a {
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--accent);
-      border-bottom: 1.5px solid var(--accent);
-      padding-bottom: 2px;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .text-links a:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
-    }
-
-    /* MODULE 2: ABOUT ME */
-    .about-layout {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 2.75rem;
-      align-items: start;
-    }
-
-    .about-photo {
-      aspect-ratio: 4 / 5;
-      width: 100%;
-    }
-
-    /* MODULE 3: PROJECTS */
-    .project-block {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 2.25rem;
-      padding-bottom: 2.5rem;
-      margin-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
-      align-items: start;
-    }
-
-    .project-block:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .project-photo {
-      width: 100%;
-      height: 260px;
-    }
-
-    .meta-line {
-      display: inline-block;
-      background: var(--accent-tint);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
-      margin-bottom: 0.9rem;
-    }
-
-    /* MODULE 4: EXPERIENCES (TEXT ONLY) */
-    .exp-item {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 2rem;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .exp-item:first-of-type {
-      padding-top: 0;
-    }
-
-    .exp-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .exp-date {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    /* MODULE 5: SKILLS (WITH A FEW PHOTOS) */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .skill-box {
-      border: 1.5px solid var(--ink);
-      padding: 1.5rem;
-    }
-
-    .skill-box h4 {
-      font-size: 0.85rem;
-      color: #FFFFFF;
-      background: var(--accent);
-      padding: 0.35rem 0.75rem;
-      display: inline-block;
-      margin-bottom: 1.1rem;
-      text-transform: uppercase;
-    }
-
-    .skill-rows {
-      list-style: none;
-    }
-
-    .skill-rows li {
-      padding: 0.5rem 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.92rem;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .skill-rows li:last-child {
-      border-bottom: none;
-    }
-
-    .skill-rows li span {
-      color: var(--ink-muted);
-      font-size: 0.8rem;
-    }
-
-    .skills-photos {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-    }
-
-    .skill-thumb {
-      height: 175px;
-    }
-
-    /* MODULE 6: SUBJECTS (NO PHOTOS) */
-    .course-table {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border-top: 1.5px solid var(--ink);
-      border-left: 1.5px solid var(--ink);
-    }
-
-    .course-cell {
-      border-right: 1.5px solid var(--ink);
-      border-bottom: 1.5px solid var(--ink);
-      padding: 1.65rem;
-      transition: background-color 0.15s ease;
-    }
-
-    .course-cell:hover {
-      background: var(--accent-tint);
-    }
-
-    .course-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 0.4rem;
-      display: block;
-    }
-
-    .course-cell h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .course-cell p {
-      font-size: 0.88rem;
-      margin-bottom: 0;
-    }
-
-    /* MODULE 7: FOOTER */
-    .site-footer {
-      background: var(--accent-dark);
-      color: rgba(255, 255, 255, 0.8);
-      padding: 1.5rem 3.25rem;
-      border-top: 2px solid var(--ink);
-      font-size: 0.8rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    @media (max-width: 860px) {
-      .page-frame {
-        width: 96%;
-      }
-      .top-banner, .section-block, .site-footer {
-        padding: 2.25rem 1.35rem;
-      }
-      .about-layout, .project-block, .exp-item, .skills-grid, .skills-photos, .course-table {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-  <!-- ===================================================================== -->
-  <!-- END MODULE CSS                                                        -->
-  <!-- ===================================================================== -->
+</style>
 </head>
 <body>
 
-  <main class="page-frame">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Your Name</a>
+    <nav aria-label="Sections"><a href="#about" data-fr="À propos">About</a><a href="#projects" data-fr="Projets">Projects</a><a href="#experience" data-fr="Expérience">Experience</a><a href="#skills" data-fr="Compétences">Skills</a><a href="#coursework" data-fr="Cours">Coursework</a></nav>
+    <button class="btn ghost small" id="lang" type="button" aria-label="Passer en français">FR</button>
+  </div>
+</header>
 
-    <!-- =================================================================== -->
-    <!-- START MODULE 1: NAME HEADER                                         -->
-    <!-- =================================================================== -->
-    <header class="top-banner">
-      <span class="banner-tag">// PORTFOLIO_2026</span>
-      <h1>YOUR FULL NAME</h1>
-    </header>
-    <!-- =================================================================== -->
-    <!-- END MODULE 1                                                        -->
-    <!-- =================================================================== -->
+<main id="top">
+  <div class="wrap">
 
-
-    <!-- =================================================================== -->
-    <!-- START MODULE 2: ABOUT ME (WITH PHOTO)                               -->
-    <!-- =================================================================== -->
-    <section id="about" class="section-block">
-      <div class="panel-header">
-        <h2>01 // About Me</h2>
-        <span class="panel-index">PROFILE_OVERVIEW</span>
+    <div class="hero">
+      <h1 class="display">Your<br>Name</h1>
+      <div class="bar" aria-hidden="true"></div>
+      <p class="role" data-fr="Études en génie mécanique à l’EPFL">Mechanical engineering student at EPFL</p>
+      <p data-fr="Fluides, systèmes thermiques, énergie et matériaux. Remplacez ce texte par une phrase sur ce que vous recherchez, par exemple un projet de master ou un stage.">Fluids, thermal systems, energy and materials. Replace this with one plain sentence on what you are looking for, such as a Master’s project or an internship.</p>
+      <div class="links">
+        <a href="mailto:you@example.com">you@example.com</a>
+        <a href="https://github.com/your-username">GitHub</a>
+        <a href="https://www.linkedin.com/in/your-username">LinkedIn</a>
+        <a href="resume.pdf">CV (PDF)</a>
       </div>
+    </div>
 
-      <div class="about-layout">
-        <div class="flat-photo about-photo">
-          <img
-            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='400' viewBox='0 0 320 400'><rect width='320' height='400' fill='%23E6ECE9'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='14' fill='%2313402E'>[ portrait.jpg ]</text></svg>"
-            alt="Portrait"
-          />
-        </div>
+    <nav class="overview" aria-label="Page overview">
+      <h2 data-fr="Sur cette page">On this page</h2>
+      <ul><li><a href="#about"><strong data-fr="À propos">About</strong><span data-fr="Qui je suis et ce que j’étudie.">Who I am and what I study.</span></a></li><li><a href="#projects"><strong data-fr="Projets">Projects</strong><span data-fr="Trois projets : le problème, mon rôle, les outils et un résultat.">Three projects: the problem, my role, the tools and a result.</span></a></li><li><a href="#experience"><strong data-fr="Expérience">Experience</strong><span data-fr="Travail en laboratoire et stages.">Lab and internship work.</span></a></li><li><a href="#skills"><strong data-fr="Compétences">Skills</strong><span data-fr="Simulation, thermique, matériaux et fabrication.">Simulation, thermal, materials and fabrication.</span></a></li><li><a href="#coursework"><strong data-fr="Cours">Coursework</strong><span data-fr="Les cours de l’EPFL à la base de tout cela.">The EPFL courses behind it all.</span></a></li></ul>
+    </nav>
 
-        <div>
-          <h3>Hello, I'm [Your Name].</h3>
-          <p style="margin-top:0.85rem;">
-            Write a direct, concise intro here—what you study, what you enjoy building, and what currently holds your attention.
-          </p>
-          <p>
-            Add a second short paragraph for personal context: hobbies, side projects, or the kind of problems you like solving.
-          </p>
+    <section id="about"><div class="grid"><div class="side"><h2 class="stitle" data-fr="À propos">About</h2></div><div class="main"><div class="about"><div class="portrait"><!-- Replace with: <img src="images/me.jpg" alt="Portrait of Your Name"> --><div class="ph">Add portrait: images/me.jpg</div></div><div class="text"><p class="lead" data-fr="J’étudie le génie mécanique à l’EPFL et je m’intéresse au comportement des fluides, de la chaleur et des matériaux dans les systèmes réels. Modifiez ce paragraphe pour qu’il vous ressemble.">I study mechanical engineering at EPFL and I am drawn to how fluids, heat and materials behave in real systems. Edit this paragraph so it sounds like you.</p><p data-fr="Ajoutez un second paragraphe sur ce que vous faites ce semestre, ce que vous voulez explorer ensuite et ce qui vous plaît en dehors de l’ingénierie.">Add a second paragraph on what you are working on this semester, what you want to explore next, and anything outside engineering you would like people to know.</p></div></div><a class="next" href="#projects" data-fr="Suite : Projets">Next: Projects</a></div></div></section>
+    <section id="projects"><div class="grid"><div class="side"><h2 class="stitle" data-fr="Projets">Projects</h2></div><div class="main"><article class="project"><button class="keyphoto" data-open="p1"><span class="ph">Add key photo: images/p1-key.jpg</span></button><div><h3 data-fr="CFD d’un échangeur de chaleur">Heat exchanger CFD</h3><dl class="facts"><dt data-fr="Problème">Problem</dt><dd data-fr="Un écoulement inégal limitait les performances de l’échangeur.">Uneven flow limited the heat exchanger’s performance.</dd><dt data-fr="Mon rôle">My role</dt><dd data-fr="J’ai mené l’étude CFD et construit le banc d’essai.">I ran the CFD study and built the test rig.</dd><dt data-fr="Outils et méthodes">Tools and methods</dt><dd>ANSYS Fluent, MATLAB</dd><dt data-fr="Résultat">Result</dt><dd data-fr="Perte de charge réduite de 18 %.">Pressure drop reduced by 18%.</dd></dl><button class="btn" data-open="p1" data-fr="Voir le détail du projet">View project details</button></div></article><dialog class="panel" id="dlg-p1"><div class="panel-bar"><h3 data-fr="CFD d’un échangeur de chaleur">Heat exchanger CFD</h3><button class="btn ghost" data-close data-fr="Fermer">Close</button></div><div class="panel-body"><p data-fr="Racontez ici toute l’histoire : le contexte, votre méthode, ce qui n’a pas marché et ce que vous avez appris.">Write the full story here: the background, your method, what went wrong and what you learned.</p><dl class="facts"><dt data-fr="Problème">Problem</dt><dd data-fr="Un écoulement inégal limitait les performances de l’échangeur.">Uneven flow limited the heat exchanger’s performance.</dd><dt data-fr="Mon rôle">My role</dt><dd data-fr="J’ai mené l’étude CFD et construit le banc d’essai.">I ran the CFD study and built the test rig.</dd><dt data-fr="Outils et méthodes">Tools and methods</dt><dd>ANSYS Fluent, MATLAB</dd><dt data-fr="Résultat">Result</dt><dd data-fr="Perte de charge réduite de 18 %.">Pressure drop reduced by 18%.</dd></dl><div class="panel-gallery"><figure><div class="ph">Add image: images/p1-2.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure><figure><div class="ph">Add image: images/p1-3.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure><figure><div class="ph">Add image: images/p1-4.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure><figure><div class="ph">Add image: images/p1-5.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure></div></div></dialog><article class="project"><button class="keyphoto" data-open="p2"><span class="ph">Add key photo: images/p2-key.jpg</span></button><div><h3 data-fr="Plaque de refroidissement de batterie">Battery cooling plate</h3><dl class="facts"><dt data-fr="Problème">Problem</dt><dd data-fr="Les cellules surchauffaient pendant la charge rapide.">Cells overheated during fast charging.</dd><dt data-fr="Mon rôle">My role</dt><dd data-fr="J’ai conçu la plaque et réalisé les simulations thermiques.">I designed the plate and ran the thermal simulations.</dd><dt data-fr="Outils et méthodes">Tools and methods</dt><dd>COMSOL, SolidWorks</dd><dt data-fr="Résultat">Result</dt><dd data-fr="Température maximale abaissée de 9 °C.">Peak temperature lowered by 9 °C.</dd></dl><button class="btn" data-open="p2" data-fr="Voir le détail du projet">View project details</button></div></article><dialog class="panel" id="dlg-p2"><div class="panel-bar"><h3 data-fr="Plaque de refroidissement de batterie">Battery cooling plate</h3><button class="btn ghost" data-close data-fr="Fermer">Close</button></div><div class="panel-body"><p data-fr="Racontez ici toute l’histoire : le contexte, votre méthode, ce qui n’a pas marché et ce que vous avez appris.">Write the full story here: the background, your method, what went wrong and what you learned.</p><dl class="facts"><dt data-fr="Problème">Problem</dt><dd data-fr="Les cellules surchauffaient pendant la charge rapide.">Cells overheated during fast charging.</dd><dt data-fr="Mon rôle">My role</dt><dd data-fr="J’ai conçu la plaque et réalisé les simulations thermiques.">I designed the plate and ran the thermal simulations.</dd><dt data-fr="Outils et méthodes">Tools and methods</dt><dd>COMSOL, SolidWorks</dd><dt data-fr="Résultat">Result</dt><dd data-fr="Température maximale abaissée de 9 °C.">Peak temperature lowered by 9 °C.</dd></dl><div class="panel-gallery"><figure><div class="ph">Add image: images/p2-2.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure><figure><div class="ph">Add image: images/p2-3.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure><figure><div class="ph">Add image: images/p2-4.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure><figure><div class="ph">Add image: images/p2-5.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure></div></div></dialog><article class="project"><button class="keyphoto" data-open="p3"><span class="ph">Add key photo: images/p3-key.jpg</span></button><div><h3 data-fr="Support allégé">Lightweight bracket</h3><dl class="facts"><dt data-fr="Problème">Problem</dt><dd data-fr="Un support devait être allégé sans perdre en résistance.">A bracket had to get lighter without losing strength.</dd><dt data-fr="Mon rôle">My role</dt><dd data-fr="J’ai testé des échantillons et choisi le matériau.">I tested samples and selected the material.</dd><dt data-fr="Outils et méthodes">Tools and methods</dt><dd>Tensile testing, microscopy</dd><dt data-fr="Résultat">Result</dt><dd data-fr="Masse réduite de 22 % à résistance égale.">Mass cut by 22% at the same strength.</dd></dl><button class="btn" data-open="p3" data-fr="Voir le détail du projet">View project details</button></div></article><dialog class="panel" id="dlg-p3"><div class="panel-bar"><h3 data-fr="Support allégé">Lightweight bracket</h3><button class="btn ghost" data-close data-fr="Fermer">Close</button></div><div class="panel-body"><p data-fr="Racontez ici toute l’histoire : le contexte, votre méthode, ce qui n’a pas marché et ce que vous avez appris.">Write the full story here: the background, your method, what went wrong and what you learned.</p><dl class="facts"><dt data-fr="Problème">Problem</dt><dd data-fr="Un support devait être allégé sans perdre en résistance.">A bracket had to get lighter without losing strength.</dd><dt data-fr="Mon rôle">My role</dt><dd data-fr="J’ai testé des échantillons et choisi le matériau.">I tested samples and selected the material.</dd><dt data-fr="Outils et méthodes">Tools and methods</dt><dd>Tensile testing, microscopy</dd><dt data-fr="Résultat">Result</dt><dd data-fr="Masse réduite de 22 % à résistance égale.">Mass cut by 22% at the same strength.</dd></dl><div class="panel-gallery"><figure><div class="ph">Add image: images/p3-2.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure><figure><div class="ph">Add image: images/p3-3.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure><figure><div class="ph">Add image: images/p3-4.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure><figure><div class="ph">Add image: images/p3-5.jpg</div><figcaption data-fr="Légende : ce que montre l’image.">Caption: what the image shows.</figcaption></figure></div></div></dialog><a class="next" href="#experience" data-fr="Suite : Expérience">Next: Experience</a></div></div></section>
+    <section id="experience"><div class="grid"><div class="side"><h2 class="stitle" data-fr="Expérience">Experience</h2></div><div class="main"><div class="entry"><div class="when" data-fr="Mois Année – Mois Année">Month Year – Month Year</div><div><h3 data-fr="Projet de semestre, nom du laboratoire, EPFL">Semester project, Lab name, EPFL</h3><ul><li data-fr="Décrivez la question étudiée et ce que vous avez construit, simulé ou mesuré.">Describe the question you worked on and what you built, simulated or measured.</li><li data-fr="Ajoutez un résultat chiffré.">Include a result with a number.</li></ul></div></div><div class="entry"><div class="when" data-fr="Mois Année – Mois Année">Month Year – Month Year</div><div><h3 data-fr="Stage, entreprise">Internship, Company</h3><ul><li data-fr="Décrivez le projet et votre rôle.">Describe the project and your part in it.</li><li data-fr="Mentionnez les outils ou méthodes d’essai utilisés.">Mention the tools or test methods you used.</li></ul></div></div><a class="next" href="#skills" data-fr="Suite : Compétences">Next: Skills</a></div></div></section>
+    <section id="skills"><div class="grid"><div class="side"><h2 class="stitle" data-fr="Compétences">Skills</h2></div><div class="main"><dl class="skills"><dt data-fr="Simulation">Simulation</dt><dd>ANSYS Fluent, COMSOL, OpenFOAM, FEA</dd><dt data-fr="Thermique et énergie">Thermal and energy</dt><dd>Heat exchangers, thermodynamic cycles, thermal management</dd><dt data-fr="Matériaux">Materials</dt><dd>Tensile and fatigue testing, microscopy, material selection</dd><dt data-fr="Programmation">Programming</dt><dd>MATLAB, Python</dd><dt data-fr="CAO et fabrication">CAD and fabrication</dt><dd>SolidWorks, 3D printing</dd></dl><a class="next" href="#coursework" data-fr="Suite : Cours">Next: Coursework</a></div></div></section>
+    <section id="coursework"><div class="grid"><div class="side"><h2 class="stitle" data-fr="Cours">Coursework</h2></div><div class="main"><ul class="courses"><li><b data-fr="Thermodynamique">Thermodynamics</b><span>EPFL</span></li><li><b data-fr="Mécanique des fluides">Fluid Mechanics</b><span>EPFL</span></li><li><b data-fr="Transfert de chaleur et de masse">Heat and Mass Transfer</b><span>EPFL</span></li><li><b data-fr="Conversion d’énergie">Energy Conversion</b><span>EPFL</span></li><li><b data-fr="Science des matériaux">Materials Science</b><span>EPFL</span></li><li><b data-fr="Mécanique des matériaux">Mechanics of Materials</b><span>EPFL</span></li><li><b data-fr="Méthodes numériques">Numerical Methods</b><span>EPFL</span></li><li><b data-fr="Mécanique des fluides numérique">Computational Fluid Dynamics</b><span>EPFL</span></li></ul><a class="next" href="#contact" data-fr="Suite : Contact">Next: Contact</a></div></div></section>
 
-          <div class="text-links">
-            <a href="mailto:you@example.com">EMAIL ↗</a>
-            <a href="https://github.com/yourusername" target="_blank">GITHUB ↗</a>
-            <a href="https://linkedin.com/in/yourusername" target="_blank">LINKEDIN ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- =================================================================== -->
-    <!-- END MODULE 2                                                        -->
-    <!-- =================================================================== -->
+  </div>
+</main>
 
+<footer id="contact">
+  <div class="wrap">
+    <a class="big display" href="mailto:you@example.com" data-fr="Écrivez-moi">Say hello</a>
+    <div class="links">
+      <a href="mailto:you@example.com">Email</a>
+      <a href="https://github.com/your-username">GitHub</a>
+      <a href="https://www.linkedin.com/in/your-username">LinkedIn</a>
+    </div>
+    <p>Your Name · EPFL, Lausanne</p>
+  </div>
+</footer>
 
-    <!-- =================================================================== -->
-    <!-- START MODULE 3: PROJECTS (WITH PHOTOS)                              -->
-    <!-- =================================================================== -->
-    <section id="projects" class="section-block">
-      <div class="panel-header">
-        <h2>02 // Projects</h2>
-        <span class="panel-index">SELECTED_BUILDS</span>
-      </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var texts = document.querySelectorAll('[data-fr]');
+  texts.forEach(function (el) { el.setAttribute('data-en', el.textContent); });
+  var btn = document.getElementById('lang');
+  function apply(lang) {
+    texts.forEach(function (el) {
+      el.textContent = el.getAttribute(lang === 'fr' ? 'data-fr' : 'data-en');
+    });
+    root.lang = lang;
+    btn.textContent = lang === 'fr' ? 'EN' : 'FR';
+    btn.setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  btn.addEventListener('click', function () { apply(root.lang === 'fr' ? 'en' : 'fr'); });
+  var saved = 'en';
+  try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+  if (saved === 'fr') apply('fr');
 
-      <article class="project-block">
-        <div class="flat-photo project-photo">
-          <img
-            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='320' viewBox='0 0 600 320'><rect width='600' height='320' fill='%23E6ECE9'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='14' fill='%2313402E'>[ project-01.png ]</text></svg>"
-            alt="Project One"
-          />
-        </div>
-        <div>
-          <h3>Project Title One</h3>
-          <span class="meta-line">PYTHON // DATA // 2026</span>
-          <p>
-            Explain what this project does, why you built it, and what the result was. Keep it concrete and technical.
-          </p>
-          <div class="text-links" style="margin-top:1rem;">
-            <a href="#" target="_blank">CODE ↗</a>
-            <a href="#" target="_blank">DEMO ↗</a>
-          </div>
-        </div>
-      </article>
+  // Red tab follows the section in view.
+  var links = document.querySelectorAll('header.top nav a');
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && map[en.target.id]) {
+          links.forEach(function (a) { a.classList.remove('on'); });
+          map[en.target.id].classList.add('on');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
 
-      <article class="project-block">
-        <div class="flat-photo project-photo">
-          <img
-            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='320' viewBox='0 0 600 320'><rect width='600' height='320' fill='%23E6ECE9'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='14' fill='%2313402E'>[ project-02.png ]</text></svg>"
-            alt="Project Two"
-          />
-        </div>
-        <div>
-          <h3>Project Title Two</h3>
-          <span class="meta-line">HTML / CSS / JS // 2025</span>
-          <p>
-            Describe your second build here. Duplicate this <code>&lt;article class="project-block"&gt;</code> whenever you add another project.
-          </p>
-          <div class="text-links" style="margin-top:1rem;">
-            <a href="#" target="_blank">CODE ↗</a>
-          </div>
-        </div>
-      </article>
-    </section>
-    <!-- =================================================================== -->
-    <!-- END MODULE 3                                                        -->
-    <!-- =================================================================== -->
+  // Project detail panels.
+  document.querySelectorAll('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById('dlg-' + b.getAttribute('data-open'));
+      if (d && d.showModal) d.showModal();
+    });
+  });
+  document.querySelectorAll('dialog').forEach(function (d) {
+    d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
+  });
+  document.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', function () { b.closest('dialog').close(); });
+  });
+})();
 
-
-    <!-- =================================================================== -->
-    <!-- START MODULE 4: EXPERIENCES (TEXT ONLY — NO PHOTOS)                 -->
-    <!-- =================================================================== -->
-    <section id="experience" class="section-block">
-      <div class="panel-header">
-        <h2>03 // Experiences</h2>
-        <span class="panel-index">ROLES_&_HISTORY</span>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-date">2025.09 — PRESENT<br>CITY / LAB</div>
-        <div>
-          <h3>Role Title — Organization</h3>
-          <p>
-            Outline what you worked on, the systems or tools you used, and concrete outcomes from this position.
-          </p>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-date">2025.01 — 2025.08<br>LOCATION</div>
-        <div>
-          <h3>Previous Role — Student Society / Company</h3>
-          <p>
-            Describe your responsibilities, events organized, or technical contributions in this role.
-          </p>
-        </div>
-      </div>
-    </section>
-    <!-- =================================================================== -->
-    <!-- END MODULE 4                                                        -->
-    <!-- =================================================================== -->
-
-
-    <!-- =================================================================== -->
-    <!-- START MODULE 5: SKILLS (WITH A FEW PHOTOS)                          -->
-    <!-- =================================================================== -->
-    <section id="skills" class="section-block">
-      <div class="panel-header">
-        <h2>04 // Skills</h2>
-        <span class="panel-index">STACK_&_TOOLS</span>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-box">
-          <h4>Languages</h4>
-          <ul class="skill-rows">
-            <li>Python <span>Scripting / Data</span></li>
-            <li>C / C++ <span>Systems</span></li>
-            <li>JavaScript <span>Web</span></li>
-            <li>HTML / CSS <span>Layout</span></li>
-            <li>SQL / Bash <span>CLI</span></li>
-          </ul>
-        </div>
-
-        <div class="skill-box">
-          <h4>Tools & Methods</h4>
-          <ul class="skill-rows">
-            <li>Git & GitHub <span>Version Control</span></li>
-            <li>MATLAB <span>Modeling</span></li>
-            <li>Linux <span>Environment</span></li>
-            <li>LaTeX <span>Typesetting</span></li>
-            <li>CAD / Prototyping <span>Hardware</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="skills-photos">
-        <div class="flat-photo skill-thumb">
-          <img
-            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'><rect width='320' height='200' fill='%23E6ECE9'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='12' fill='%2313402E'>[ setup-01.jpg ]</text></svg>"
-            alt="Skill photo 1"
-          />
-        </div>
-        <div class="flat-photo skill-thumb">
-          <img
-            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'><rect width='320' height='200' fill='%23E6ECE9'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='12' fill='%2313402E'>[ hardware-02.jpg ]</text></svg>"
-            alt="Skill photo 2"
-          />
-        </div>
-        <div class="flat-photo skill-thumb">
-          <img
-            src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='200' viewBox='0 0 320 200'><rect width='320' height='200' fill='%23E6ECE9'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='12' fill='%2313402E'>[ workspace-03.jpg ]</text></svg>"
-            alt="Skill photo 3"
-          />
-        </div>
-      </div>
-    </section>
-    <!-- =================================================================== -->
-    <!-- END MODULE 5                                                        -->
-    <!-- =================================================================== -->
-
-
-    <!-- =================================================================== -->
-    <!-- START MODULE 6: SUBJECTS / COURSEWORK (NO PHOTOS)                   -->
-    <!-- =================================================================== -->
-    <section id="subjects" class="section-block">
-      <div class="panel-header">
-        <h2>05 // Subjects</h2>
-        <span class="panel-index">ACADEMIC_COURSEWORK</span>
-      </div>
-
-      <div class="course-table">
-        <div class="course-cell">
-          <span class="course-tag">CS-101 // SEM 01</span>
-          <h3>Algorithms & Data Structures</h3>
-          <p>Asymptotic complexity, sorting algorithms, trees, graphs, and dynamic programming.</p>
-        </div>
-
-        <div class="course-cell">
-          <span class="course-tag">MATH-202 // SEM 02</span>
-          <h3>Linear Algebra & Calculus</h3>
-          <p>Vector spaces, eigenvalues, multivariable differentiation, and optimization.</p>
-        </div>
-
-        <div class="course-cell">
-          <span class="course-tag">PHYS-105 // SEM 02</span>
-          <h3>Mechanics & Thermodynamics</h3>
-          <p>Classical dynamics, conservation laws, and thermodynamic system analysis.</p>
-        </div>
-
-        <div class="course-cell">
-          <span class="course-tag">ENG-304 // SEM 03</span>
-          <h3>Systems Engineering</h3>
-          <p>Modeling, simulation, and architecture of integrated technical systems.</p>
-        </div>
-      </div>
-    </section>
-    <!-- =================================================================== -->
-    <!-- END MODULE 6                                                        -->
-    <!-- =================================================================== -->
-
-
-    <!-- =================================================================== -->
-    <!-- START MODULE 7: FOOTER                                              -->
-    <!-- =================================================================== -->
-    <footer class="site-footer">
-      <span>YOUR FULL NAME</span>
-      <span>2026</span>
-    </footer>
-    <!-- =================================================================== -->
-    <!-- END MODULE 7                                                        -->
-    <!-- =================================================================== -->
-
-  </main>
+</script>
 
 </body>
 </html>
