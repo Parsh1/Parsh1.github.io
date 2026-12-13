@@ -169,8 +169,8 @@
     .panel-gallery[data-key-only] { grid-template-columns: 1fr; }
   .panel-gallery[data-key-only]:not(.has-photos) { display: none; }
   .panel-gallery[data-key-only] figure img { aspect-ratio: auto; max-height: 28rem; object-fit: contain; object-position: left top; background: none; }
-  .panel-gallery.has-photos figure:first-child { grid-column: 1 / -1; }
-  .panel-gallery.has-photos figure:first-child img { aspect-ratio: auto; max-height: 28rem; object-position: left top; background: none; }
+  .panel-gallery.has-photos:not(.even) figure:first-child { grid-column: 1 / -1; }
+  .panel-gallery.has-photos:not(.even) figure:first-child img { aspect-ratio: auto; max-height: 28rem; object-position: left top; background: none; }
 
   /* footer */
   footer { padding: 3.5rem 0 3rem; }
@@ -504,6 +504,8 @@ function layoutNet(D, W, H) {
       if (!found.length) return;
       gal.textContent = '';
       gal.classList.add('has-photos');
+      // An even count fills a clean 2-column grid; an odd count lets the key photo span the top row.
+      if (found.length % 2 === 0) gal.classList.add('even');
       found.forEach(function (src, i) {
         var f = document.createElement('figure');
         f.appendChild(pic(src, alt + ' ' + (i + 1)));
