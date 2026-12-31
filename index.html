@@ -174,7 +174,7 @@
   .viewer object { display: block; width: 100%; height: min(75vh, 46rem); border: 1px solid var(--rule); }
   .viewer object p { padding: 1rem; margin: 0; }
     .panel-gallery[data-key-only] { grid-template-columns: 1fr; }
-  .panel-gallery[data-key-only]:not(.has-photos) { display: none; }
+  .panel-gallery[data-key-only]:not(.has-photos):not(.loading) { display: none; }
   .panel-gallery[data-key-only] figure img { aspect-ratio: auto; max-height: 28rem; object-fit: contain; object-position: left top; background: none; }
   .panel-gallery.has-photos:not(.even) figure:first-child { grid-column: 1 / -1; }
   .panel-gallery.has-photos:not(.even) figure:first-child img { aspect-ratio: auto; max-height: 28rem; object-position: left top; background: none; }
@@ -240,7 +240,7 @@
   p, dd, li { text-wrap: pretty; }
   ::selection { background: var(--blue); color: #fff; }
   @media (min-width: 701px) { .hero { padding: 2.5rem 0; } .hero h1 { font-size: clamp(5rem, min(24vw, 25vh), 17rem); } }
-  .panel-gallery:not(.has-photos) { display: none; }
+  .panel-gallery:not(.has-photos):not(.loading) { display: none; }
 
   /* Ruled project sheets: title, large photo, then problem, contribution and result side by side */
   .project { grid-template-columns: 1fr; gap: 0; padding: 2.75rem 0 3rem; border-top: 2px solid var(--blue); }
@@ -262,10 +262,11 @@
 
   /* Desktop: photo beside the description, title across the top */
   @media (min-width: 861px) {
-    .project { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto auto 1fr; column-gap: 2rem; align-items: start; }
+    .project { grid-template-columns: fit-content(55%) minmax(0, 34rem); grid-template-rows: auto auto 1fr; column-gap: 2rem; align-items: start; }
     .project h3 { grid-column: 1 / -1; }
     .project .keyphoto { grid-column: 1; grid-row: 2 / span 2; }
-    .project .keyphoto .ph { aspect-ratio: 4 / 3; }
+    .project .keyphoto .ph { aspect-ratio: 4 / 3; width: 26rem; max-width: 100%; }
+    .project .keyphoto img { width: auto; max-width: 100%; height: auto; max-height: 32rem; }
     .project .facts { grid-column: 2; grid-row: 2; display: block; margin: 0; border-top: 0; }
     .project .facts dt, .project .facts dd, .project .facts dt:first-of-type, .project .facts dd:first-of-type { border-left: 0; padding-left: 0; }
     .project .facts dt { padding-top: 0.9rem; }
@@ -275,6 +276,10 @@
   .hero canvas.flow { -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.35) 0, rgba(0,0,0,.35) 30%, #000 58%); mask-image: linear-gradient(to right, rgba(0,0,0,.35) 0, rgba(0,0,0,.35) 30%, #000 58%); }
   .skip { position: absolute; left: -999px; }
   .skip:focus { left: 1rem; top: 1rem; z-index: 50; background: #fff; padding: .6rem 1rem; }
+
+  /* Headings only: problem in the page's red, contribution and result in blue */
+  html dl.facts.facts dt { color: var(--blue); }
+  html dl.facts.facts dt:first-of-type { color: var(--red-text); }
 </style>
 </head>
 <body><a class="skip" href="#about" data-fr="Aller au contenu">Skip to content</a>
@@ -297,7 +302,7 @@
       <p class="role" data-fr="Études en génie mécanique à l’EPFL">Mechanical engineering student at EPFL</p>
       <p data-fr="Fluides, systèmes thermiques, énergie et matériaux. À la recherche d’un stage de master à partir de juillet 2027.">Fluids, thermal systems, energy and materials. Looking for a master’s internship starting July 2027.</p>
       <div class="links">
-        <a href="mailto:parsh.jain@epfl.ch">parsh.jain@epfl.ch</a>
+        <a href="mailto:Jparsh06@gmail.com">Email</a>
         <a href="https://people.epfl.ch/parsh.jain?lang=en" target="_blank" rel="noopener me" data-fr="Profil EPFL">EPFL profile</a><a href="https://github.com/Parsh1">GitHub</a>
         <a href="https://www.linkedin.com/in/parshjain19">LinkedIn</a>
       </div>
@@ -316,9 +321,9 @@
 
 <footer id="contact">
   <div class="wrap">
-    <a class="big display" href="mailto:parsh.jain@epfl.ch" data-fr="Écrivez-moi">Say hello</a>
+    <a class="big display" href="mailto:Jparsh06@gmail.com" data-fr="Écrivez-moi">Say hello</a>
     <div class="links">
-      <a href="mailto:parsh.jain@epfl.ch">Email</a>
+      <a href="mailto:Jparsh06@gmail.com">Email</a>
       <a href="https://people.epfl.ch/parsh.jain?lang=en" target="_blank" rel="noopener me" data-fr="Profil EPFL">EPFL profile</a><a href="https://github.com/Parsh1">GitHub</a>
       <a href="https://www.linkedin.com/in/parshjain19">LinkedIn</a>
     </div>
@@ -525,11 +530,12 @@ function layoutNet(D, W, H) {
 (function () {
   var EXT = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP', 'Jpg', 'Jpeg', 'Png'];
   var MAX = 12;
-  function find(base, cb) {
+  function find(base, cb, first) {
+    var list = first ? [first].concat(EXT.filter(function (e) { return e !== first; })) : EXT;
     var i = 0;
     (function next() {
-      if (i >= EXT.length) return cb(null);
-      var src = base + '.' + EXT[i++];
+      if (i >= list.length) return cb(null);
+      var src = base + '.' + list[i++];
       var im = new Image();
       im.onload = function () { cb(src); };
       im.onerror = next;
@@ -577,21 +583,43 @@ function layoutNet(D, W, H) {
       if (started) return;
       started = true;
       var alt = nameOf(d.querySelector('.panel-bar h3'));
-      var found = [];
+      gal.classList.add('loading');
+      gal.textContent = 'Loading photos…';
+      function done(found) {
+        gal.classList.remove('loading');
+        gal.textContent = '';
+        show(found, alt);
+      }
       find('images/' + id + '-key', function (k) {
-        if (k) found.push(k);
-        if (gal.hasAttribute('data-key-only')) return show(found, alt);
-        (function more(n) {
-          if (n > MAX) return show(found, alt);
-          find('images/' + id + '-' + n, function (src) {
-            if (!src) return show(found, alt);
-            found.push(src);
-            more(n + 1);
-          });
+        var found = k ? [k] : [];
+        if (gal.hasAttribute('data-key-only')) return done(found);
+        var ext = k ? k.split('.').pop() : null;
+        // Ask for four numbers at a time instead of one after another; stop at the first gap.
+        (function batch(start) {
+          if (start > MAX) return done(found);
+          var size = Math.min(4, MAX - start + 1), got = [], left = size;
+          for (var j = 0; j < size; j++) (function (j) {
+            find('images/' + id + '-' + (start + j), function (src) {
+              got[j] = src;
+              if (--left) return;
+              for (var m = 0; m < size; m++) {
+                if (!got[m]) return done(found);
+                found.push(got[m]);
+              }
+              batch(start + size);
+            }, ext);
+          })(j);
         })(2);
-      });
+      }, 'jpg');
     }
-    document.querySelectorAll('[data-open="' + id + '"]').forEach(function (b) { b.addEventListener('click', build); });
+    var openers = document.querySelectorAll('[data-open="' + id + '"]');
+    if (!openers.length) return;
+    openers.forEach(function (b) {
+      ['pointerenter', 'focus', 'click'].forEach(function (t) { b.addEventListener(t, build); });
+    });
+    // Fetch the photos quietly once the page has loaded, so they are ready before anyone clicks.
+    if (document.readyState === 'complete') setTimeout(build, 300);
+    else window.addEventListener('load', function () { setTimeout(build, 300); });
   });
 })();
 
